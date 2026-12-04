@@ -2,6 +2,10 @@
 
 A web app for timed GATE CSE practice with topic-wise analytics and spaced revision.
 
+<img width="959" height="532" alt="image" src="https://github.com/user-attachments/assets/210ee32d-fdcd-45dd-a415-add03a4f7a87" />
+
+
+
 ## Features
 - Timed tests (MCQ, MSQ, NAT), with the deadline enforced on the server
 - GATE-style marking, including negative marks for wrong MCQs
