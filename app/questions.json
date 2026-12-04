@@ -1,0 +1,384 @@
+[
+ {
+  "topic": "Algorithms",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What is the worst-case time complexity of quicksort that always picks the first element as pivot?",
+  "answer": 2,
+  "explanation": "On already sorted input each partition removes only one element, giving n + (n-1) + ... + 1.",
+  "options": [
+   "O(n)",
+   "O(n log n)",
+   "O(n^2)",
+   "O(log n)"
+  ]
+ },
+ {
+  "topic": "Algorithms",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "What is the solution of T(n) = 2T(n/2) + n, with T(1) = 1?",
+  "answer": 1,
+  "explanation": "Master theorem case 2: n^(log2 2) = n matches f(n), so T(n) = Theta(n log n).",
+  "options": [
+   "Theta(n)",
+   "Theta(n log n)",
+   "Theta(n^2)",
+   "Theta(log n)"
+  ]
+ },
+ {
+  "topic": "Algorithms",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these sorting algorithms are stable in their standard form?",
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Merge sort and insertion sort keep equal keys in order. Heap sort and quicksort may reorder them.",
+  "options": [
+   "Merge sort",
+   "Heap sort",
+   "Insertion sort",
+   "Quicksort"
+  ]
+ },
+ {
+  "topic": "Algorithms",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many edges are in a minimum spanning tree of a connected graph with 25 vertices?",
+  "answer": [
+   24,
+   24
+  ],
+  "explanation": "A spanning tree on V vertices has V - 1 edges."
+ },
+ {
+  "topic": "Data Structures",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which data structure is normally used for breadth-first search?",
+  "answer": 1,
+  "explanation": "BFS visits vertices in first-in, first-out order.",
+  "options": [
+   "Stack",
+   "Queue",
+   "Max-heap",
+   "Hash table"
+  ]
+ },
+ {
+  "topic": "Data Structures",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the maximum number of nodes in a binary tree of height 5, where a single node has height 0?",
+  "answer": [
+   63,
+   63
+  ],
+  "explanation": "2^(h+1) - 1 = 2^6 - 1 = 63."
+ },
+ {
+  "topic": "Data Structures",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Evaluate the postfix expression: 6 2 3 + * 4 -",
+  "answer": [
+   26,
+   26
+  ],
+  "explanation": "2+3 = 5, 6*5 = 30, 30-4 = 26."
+ },
+ {
+  "topic": "Data Structures",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Keys 10, 20, 30 are inserted in that order into an empty AVL tree. Which key is at the root?",
+  "answer": 1,
+  "explanation": "The right-right imbalance is fixed by a left rotation, making 20 the root.",
+  "options": [
+   "10",
+   "20",
+   "30",
+   "The tree has no single root"
+  ]
+ },
+ {
+  "topic": "Operating Systems",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of the following is NOT a necessary condition for deadlock?",
+  "answer": 3,
+  "explanation": "The four conditions are mutual exclusion, hold and wait, no preemption and circular wait.",
+  "options": [
+   "Mutual exclusion",
+   "Hold and wait",
+   "Circular wait",
+   "Preemption"
+  ]
+ },
+ {
+  "topic": "Operating Systems",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three processes arrive at time 0 with CPU bursts 6, 2 and 4 ms. What is the average waiting time in ms under non-preemptive SJF?",
+  "answer": [
+   2.66,
+   2.67
+  ],
+  "explanation": "Order 2, 4, 6 gives waits 0, 2, 6. The average is 8/3 = 2.67."
+ },
+ {
+  "topic": "Operating Systems",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these are shared by threads of the same process?",
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Threads share code, data and open files but each has its own stack and registers.",
+  "options": [
+   "Heap",
+   "Stack",
+   "Open files",
+   "Program counter"
+  ]
+ },
+ {
+  "topic": "Operating Systems",
+  "type": "NAT",
+  "marks": 2,
+  "text": "With 3 initially empty frames and LRU replacement, how many page faults occur for the reference string 1 2 3 1 4 2?",
+  "answer": [
+   5,
+   5
+  ],
+  "explanation": "Faults on 1, 2, 3, then 4 (evicts 2) and 2 (evicts 3). The second reference to 1 is a hit."
+ },
+ {
+  "topic": "Databases",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which normal form requires every determinant of a non-trivial functional dependency to be a superkey?",
+  "answer": 2,
+  "explanation": "This is the definition of Boyce-Codd normal form.",
+  "options": [
+   "2NF",
+   "3NF",
+   "BCNF",
+   "1NF"
+  ]
+ },
+ {
+  "topic": "Databases",
+  "type": "NAT",
+  "marks": 2,
+  "text": "For relation R(A,B,C,D) with dependencies A -> B and B -> C, how many attributes are in the closure of {A}?",
+  "answer": [
+   3,
+   3
+  ],
+  "explanation": "The closure of A is {A, B, C}. D cannot be derived."
+ },
+ {
+  "topic": "Databases",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these are ACID properties of a transaction?",
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "ACID stands for Atomicity, Consistency, Isolation and Durability.",
+  "options": [
+   "Atomicity",
+   "Isolation",
+   "Availability",
+   "Durability"
+  ]
+ },
+ {
+  "topic": "Databases",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which SQL clause filters groups after aggregation?",
+  "answer": 1,
+  "explanation": "WHERE filters rows before grouping; HAVING filters the groups.",
+  "options": [
+   "WHERE",
+   "HAVING",
+   "ORDER BY",
+   "DISTINCT"
+  ]
+ },
+ {
+  "topic": "Computer Networks",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many usable host addresses does a /26 IPv4 subnet provide?",
+  "answer": [
+   62,
+   62
+  ],
+  "explanation": "6 host bits give 64 addresses, minus the network and broadcast addresses."
+ },
+ {
+  "topic": "Computer Networks",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which protocol maps an IPv4 address to a MAC address on a local network?",
+  "answer": 0,
+  "explanation": "The Address Resolution Protocol does this.",
+  "options": [
+   "ARP",
+   "DNS",
+   "DHCP",
+   "ICMP"
+  ]
+ },
+ {
+  "topic": "Computer Networks",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these application protocols traditionally run over TCP?",
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "HTTP/1.1 and SMTP use TCP. DHCP and TFTP use UDP.",
+  "options": [
+   "HTTP/1.1",
+   "DHCP",
+   "SMTP",
+   "TFTP"
+  ]
+ },
+ {
+  "topic": "Computer Networks",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 1000-byte packet is sent over a 1 Mbps link (10^6 bits per second). What is the transmission delay in ms?",
+  "answer": [
+   8,
+   8
+  ],
+  "explanation": "8000 bits / 10^6 bits per second = 8 ms."
+ },
+ {
+  "topic": "Discrete Mathematics",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many edges does the complete graph on 8 vertices have?",
+  "answer": [
+   28,
+   28
+  ],
+  "explanation": "8 * 7 / 2 = 28."
+ },
+ {
+  "topic": "Discrete Mathematics",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which formula is logically equivalent to p -> q?",
+  "answer": 1,
+  "explanation": "An implication is false only when p is true and q is false.",
+  "options": [
+   "p and not q",
+   "not p or q",
+   "q -> p",
+   "not p -> not q"
+  ]
+ },
+ {
+  "topic": "Discrete Mathematics",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many integers from 1 to 100 are divisible by 2 or 5?",
+  "answer": [
+   60,
+   60
+  ],
+  "explanation": "Inclusion-exclusion: 50 + 20 - 10 = 60."
+ },
+ {
+  "topic": "Computer Organization",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the decimal value of the 8-bit two's complement number 11110110?",
+  "answer": [
+   -10,
+   -10
+  ],
+  "explanation": "Invert to 00001001 and add 1 to get 00001010 = 10, so the value is -10."
+ },
+ {
+  "topic": "Computer Organization",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A cache has hit time 2 ns, miss rate 5% and miss penalty 100 ns. What is the average memory access time in ns?",
+  "answer": [
+   7,
+   7
+  ],
+  "explanation": "2 + 0.05 * 100 = 7 ns."
+ },
+ {
+  "topic": "Computer Organization",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A direct-mapped cache of 16 KB has 64-byte blocks and 32-bit byte addresses. How many tag bits are there?",
+  "answer": [
+   18,
+   18
+  ],
+  "explanation": "Offset = 6 bits, index = log2(16384/64) = 8 bits, tag = 32 - 14 = 18."
+ },
+ {
+  "topic": "Theory of Computation",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which language is context-free but not regular?",
+  "answer": 1,
+  "explanation": "Matching the counts of a and b needs a stack.",
+  "options": [
+   "a*b*",
+   "{a^n b^n : n >= 0}",
+   "{a^n b^n c^n : n >= 0}",
+   "(ab)*"
+  ]
+ },
+ {
+  "topic": "Theory of Computation",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many states does the minimal DFA have for binary strings whose value is divisible by 3 (the empty string is accepted)?",
+  "answer": [
+   3,
+   3
+  ],
+  "explanation": "One state per remainder 0, 1 and 2."
+ },
+ {
+  "topic": "Theory of Computation",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Regular languages are closed under which operations?",
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "Regular languages are closed under all four.",
+  "options": [
+   "Union",
+   "Intersection",
+   "Complement",
+   "Kleene star"
+  ]
+ }
+]
