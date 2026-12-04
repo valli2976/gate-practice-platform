@@ -1,8 +1,10 @@
 # GATE Practice Platform
 
-https://gate-practice-platform.onrender.com/
 
 A web app for timed GATE CSE practice with topic-wise analytics and spaced revision.
+
+## Live Demo
+[Try the app](https://gate-practice-platform.onrender.com/)
 
 <img width="959" height="532" alt="image" src="https://github.com/user-attachments/assets/210ee32d-fdcd-45dd-a415-add03a4f7a87" />
 
