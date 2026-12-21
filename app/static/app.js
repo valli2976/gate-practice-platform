@@ -44,17 +44,19 @@ function show(...nodes) {
 
 function showLogin() {
   logoutButton.hidden = true;
-  const user = el("input", { placeholder: "Username", autocomplete: "username" });
-  const pass = el("input", { placeholder: "Password", type: "password", autocomplete: "current-password" });
+  const user = el("input", { placeholder: "Username", autocomplete: "username", ariaLabel: "Username" });
+  const pass = el("input", { placeholder: "Password (8+ characters)", type: "password", autocomplete: "current-password", ariaLabel: "Password" });
   const send = (path) => guard(async () => {
     await api(path, { username: user.value, password: pass.value });
     await showDashboard();
   });
-  const form = el("form", { className: "card row" }, user, pass,
+  const form = el("form", { className: "card stack" }, el("h2", {}, "Log in or register"), user, pass,
     el("button", { type: "submit" }, "Log in"),
     el("button", { type: "button", className: "secondary", onclick: send("register") }, "Register"));
   form.onsubmit = (e) => { e.preventDefault(); send("login")(); };
-  show(form);
+  const intro = el("div", {}, el("h2", { className: "headline" }, "Practise GATE under exam conditions"),
+    el("p", {}, "Take timed tests, see which topics are weakest and revise the questions that are due."));
+  show(el("div", { className: "home" }, intro, form));
 }
 
 async function showDashboard() {
@@ -93,50 +95,102 @@ async function showDashboard() {
           el("td", {}, new Date(h.submitted * 1000).toLocaleString()),
           el("td", {}, `${Number(h.score.toFixed(2))} / ${h.max_score}`))))));
   }
-  show(...cards);
+  cards[2].classList.add("wide");
+  if (cards[3]) cards[3].classList.add("wide");
+  show(el("div", { className: "dashboard" }, ...cards));
 }
 
 function showTest(test) {
-  const readers = {};
-  const cards = test.questions.map((q, i) => {
-    const card = el("section", { className: "card" },
-      el("div", { className: "muted" }, `Q${i + 1} · ${q.topic} · ${q.type} · ${q.marks} mark(s)`),
+  const total = test.questions.length;
+  const readers = [], cards = [], keys = [];
+  const marked = new Set(), visited = new Set();
+  let current = 0;
+
+  const answered = (i) => {
+    const v = readers[i]();
+    return v !== null && !(Array.isArray(v) && !v.length);
+  };
+  const summary = el("p", { className: "muted" });
+  const paint = () => {
+    keys.forEach((key, i) => {
+      const state = answered(i) ? "done" : visited.has(i) ? "seen" : "new";
+      key.className = `key ${state}${marked.has(i) ? " marked" : ""}${i === current ? " current" : ""}`;
+      key.ariaLabel = `Question ${i + 1}, ${answered(i) ? "answered" : "not answered"}${marked.has(i) ? ", marked for review" : ""}`;
+    });
+    summary.textContent = `${readers.filter((_, i) => answered(i)).length} of ${total} answered, ${marked.size} marked`;
+  };
+  const go = (i) => {
+    current = Math.min(total - 1, Math.max(0, i));
+    visited.add(current);
+    cards.forEach((c, n) => (c.hidden = n !== current));
+    previous.disabled = current === 0;
+    next.disabled = current === total - 1;
+    paint();
+  };
+
+  test.questions.forEach((q, i) => {
+    const card = el("section", { className: "card question" },
+      el("div", { className: "muted" }, `Question ${i + 1} of ${total}, ${q.topic}, ${q.type}, ${q.marks} mark(s)`),
       el("p", {}, q.text));
     if (q.type === "NAT") {
-      const input = el("input", { type: "number", step: "any", ariaLabel: "Answer" });
+      const input = el("input", { type: "number", step: "any", ariaLabel: "Answer", placeholder: "Type a number" });
       card.append(input);
-      readers[q.id] = () => (input.value === "" ? null : Number(input.value));
+      readers.push(() => (input.value === "" ? null : Number(input.value)));
     } else {
       const inputs = q.options.map((text, index) => {
         const input = el("input", { type: q.type === "MCQ" ? "radio" : "checkbox", name: "q" + q.id, value: index });
         card.append(el("label", { className: "option" }, input, " " + text));
         return input;
       });
-      if (q.type === "MCQ") {
-        card.append(el("button", { className: "secondary", onclick: () => inputs.forEach((x) => (x.checked = false)) }, "Clear"));
-      }
-      readers[q.id] = () => {
+      readers.push(() => {
         const picked = inputs.filter((x) => x.checked).map((x) => Number(x.value));
         return q.type === "MCQ" ? (picked.length ? picked[0] : null) : picked;
-      };
+      });
     }
-    return card;
+    card.oninput = paint;
+    cards.push(card);
+    keys.push(el("button", { type: "button", onclick: () => go(i) }, String(i + 1)));
   });
 
+  const clear = () => {
+    cards[current].querySelectorAll("input").forEach((x) => {
+      if (x.type === "number") x.value = "";
+      else x.checked = false;
+    });
+    paint();
+  };
+  const previous = el("button", { className: "secondary", onclick: () => go(current - 1) }, "Previous");
+  const next = el("button", { onclick: () => go(current + 1) }, "Save and next");
+  const mark = el("button", { className: "secondary", onclick: () => {
+    if (!marked.delete(current)) marked.add(current);
+    paint();
+  } }, "Mark for review");
+
   const submit = guard(async () => {
-    const responses = Object.fromEntries(Object.entries(readers).map(([id, read]) => [id, read()]));
-    button.disabled = true;
+    const responses = Object.fromEntries(test.questions.map((q, i) => [q.id, readers[i]()]));
+    button.disabled = yes.disabled = true;
     try { showResult(await api(`tests/${test.attempt_id}/submit`, { responses })); }
-    finally { button.disabled = false; }
+    finally { button.disabled = yes.disabled = false; }
   });
-  const button = el("button", { onclick: submit }, "Submit test");
+  const yes = el("button", { onclick: submit }, "Yes, submit");
+  const confirmBox = el("div", { className: "row", hidden: true }, el("span", {}, "Submit the test now?"), yes,
+    el("button", { className: "secondary", onclick: () => (confirmBox.hidden = true) }, "Keep working"));
+  const button = el("button", { onclick: () => (confirmBox.hidden = false) }, "Submit test");
   const clock = el("div", { className: "timer" });
-  show(clock, ...cards, button);
+
+  show(clock, el("div", { className: "exam" },
+    el("div", {}, ...cards, el("div", { className: "row" }, previous, mark,
+      el("button", { className: "secondary", onclick: clear }, "Clear answer"), next)),
+    el("aside", { className: "card stack" }, el("div", { className: "palette" }, ...keys), summary,
+      el("p", { className: "muted" }, "Green: answered. Red: seen, not answered. Purple ring: marked."),
+      button, confirmBox)));
+  go(0);
 
   const end = Date.now() + test.duration * 1000;
   const tick = () => {
     const left = Math.max(0, Math.round((end - Date.now()) / 1000));
-    clock.textContent = `Time left: ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+    clock.textContent = `Time left ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+    clock.classList.toggle("bad", left <= 60);
     if (left === 0) { clearInterval(timerId); submit(); }
   };
   timerId = setInterval(tick, 1000);
